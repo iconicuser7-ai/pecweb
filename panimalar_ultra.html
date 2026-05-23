@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panimalar Engineering College</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {margin:0;font-family:'Josefin Sans',sans-serif;background:#0D1B2A;color:white;overflow-x:hidden;}
+nav {position:fixed;top:0;width:100%;display:flex;justify-content:space-between;padding:20px;background:rgba(0,0,0,0.6);backdrop-filter:blur(10px);}
+.hero {height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;background:#0D1B2A;}
+h1 {font-family:'Cormorant Garamond',serif;font-size:3rem;}
+.btn {padding:10px 20px;background:#D4AF6A;color:#000;text-decoration:none;}
+.cursor-glow {position:fixed;width:200px;height:200px;background:radial-gradient(circle, rgba(184,147,63,0.25), transparent 70%);pointer-events:none;transform:translate(-50%,-50%);}
+#loader {position:fixed;inset:0;background:#0D1B2A;display:flex;align-items:center;justify-content:center;z-index:9999;flex-direction:column;}
+.loader-bar {width:200px;height:2px;background:#333;overflow:hidden;}
+.loader-bar::after {content:'';display:block;width:100%;height:100%;background:#D4AF6A;animation:loading 1.5s forwards;}
+@keyframes loading {from{transform:translateX(-100%);}to{transform:translateX(100%);}}
+</style>
+</head>
+
+<body>
+
+<div id="loader">
+<h1>Panimalar</h1>
+<div class="loader-bar"></div>
+</div>
+
+<nav>
+<div>Panimalar</div>
+<a class="btn" href="#">Apply</a>
+</nav>
+
+<div class="hero">
+<div>
+<h1>Engineering Minds</h1>
+<p>Building Futures</p>
+<a class="btn" href="#">Explore</a>
+</div>
+</div>
+
+<div class="cursor-glow"></div>
+
+<script src="https://unpkg.com/scrollreveal"></script>
+<script>
+ScrollReveal().reveal('h1',{delay:300});
+const glow=document.querySelector('.cursor-glow');
+document.addEventListener('mousemove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';});
+
+window.addEventListener("load",()=>{
+setTimeout(()=>{
+document.getElementById("loader").style.display="none";
+},1500);
+});
+</script>
+
+</body>
+</html>
